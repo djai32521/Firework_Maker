@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>불꽃 설계사 — 번쩍과 펑 사이를 재는 불꽃 퍼즐</title>
+<meta name="description" content="강 건너 축제의 견습 불꽃 설계사가 되어 언제 터뜨리고 어떤 모양을 담을지 정하는 무료 웹 퍼즐입니다. 빛은 바로, 소리는 1초에 340m로 늦게 옵니다. 설치와 API 키 없이 PC와 휴대폰에서 됩니다.">
+<link rel="canonical" href="https://djai32521.github.io/Firework_Maker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="불꽃 설계사">
+<meta property="og:description" content="번쩍은 바로 보이고, 펑은 늦게 와요. 강 건너 축제의 마지막 1분을 맡아 보세요.">
+<meta property="og:url" content="https://djai32521.github.io/Firework_Maker/">
+<meta property="og:image" content="https://djai32521.github.io/Firework_Maker/og.png">
+<meta name="theme-color" content="#1a2150">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231a2150'/><path d='M16 3v3' stroke='%23fbeed2' stroke-width='2'/><path d='M11 7h10q6 9 0 18H11Q5 16 11 7z' fill='%23ff7a4d'/><ellipse cx='16' cy='17' rx='5' ry='6.5' fill='%23ffe7ae'/><path d='M11 6h10v2H11zM11 24h10v2H11z' fill='%23fbeed2'/></svg>">
+<link rel="stylesheet" href="font/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="home">
+<div id="app">
+  <header id="top"><button id="bHome" data-i="home"></button><h2 id="ttl"></h2><nav><button id="bRule" data-i="rulesS"></button><button id="bOpt" data-i="opts"></button></nav></header>
+  <main id="stage"><canvas id="sky" role="img"></canvas><canvas id="inset" aria-hidden="true"></canvas><p id="chip"></p>
+    <section id="home"><div id="line"></div><div id="hero"><h1 data-i="name"></h1><p id="sub"></p><button id="hGo" class="main"></button></div>
+      <div id="foot1"><p class="origin"><span data-i="origin"></span> <a href="https://aistudio.google.com/apps/bundled/lumina?showPreview=true&amp;showAssistant=true&amp;fullscreenApplet=minimal" target="_blank" rel="noopener">Lumina Festival</a> <span data-i="origin2"></span></p><p class="play" data-i="play"></p></div></section>
+  </main>
+  <section id="desk" hidden>
+    <p id="goal"></p>
+    <canvas id="rib" role="img"></canvas><canvas id="aux" role="img"></canvas>
+    <div id="knobs"></div>
+    <p id="say" role="status" aria-live="polite"></p>
+    <div id="acts"><button id="bFire" class="main"></button><button id="bHint" data-i="hint"></button><button id="bBack" data-i="back"></button><button id="bNight" data-i="retry"></button><button id="bNext" class="red" data-i="next"></button></div>
+    <div id="sacts"><button id="sAdd" data-i="sAdd"></button><button id="sDel" data-i="sDel"></button><button id="sSnap" data-i="sSnap"></button><button id="sBook" data-i="sLoad"></button><button id="sPlay" class="main"></button></div>
+  </section>
+</div>
+
+<section class="how"><div><h2 data-i="rules"></h2><ol data-rules></ol></div><div><h2 data-i="keysT"></h2><p data-i="keys"></p><p class="play" data-i="play"></p></div></section>
+<footer><p class="origin"><span data-i="origin"></span> <a href="https://aistudio.google.com/apps/bundled/lumina?showPreview=true&amp;showAssistant=true&amp;fullscreenApplet=minimal" target="_blank" rel="noopener">Lumina Festival</a> <span data-i="origin2"></span></p><p><span data-i="foot"></span> <a href="https://github.com/djai32521/Firework_Maker" target="_blank" rel="noopener">GitHub</a></p></footer>
+
+<dialog id="dRule"><h2 data-i="rules"></h2><ol data-rules></ol><h3 data-i="keysT"></h3><p data-i="keys"></p><p class="play" data-i="play"></p><form method="dialog" class="row"><button class="main" data-i="close"></button></form></dialog>
+<dialog id="dOpt"><h2 data-i="opts"></h2><label class="in"><span data-i="vol"></span><input id="oVol" type="range" min="0" max="1" step="0.05"></label><div class="row"><button id="oSnd"></button><button id="oDim"></button><button id="oCalm"></button><button id="oLang" data-i="lang"></button><button id="oReset" data-i="reset"></button></div><h3 data-i="key"></h3><p data-i="keyD"></p><label class="in"><span>API Key</span><input id="oKey" type="password" autocomplete="off"></label><label class="in"><span data-i="model"></span><select id="oSel"><option value="gemini-4-neon" data-i="mNeon"></option><option value="gemini-4-carbon" data-i="mCarbon"></option><option value="gemini-helium" data-i="mHelium"></option><option value="custom" data-i="mCustom"></option></select></label><input id="oMod" placeholder="gemini-…" aria-label="model" hidden><p id="oMsg" role="status"></p><form method="dialog" class="row"><button id="oSave" type="button" data-i="saveK"></button><button class="main" data-i="close"></button></form></dialog>
+<dialog id="dReset"><p data-i="resetQ"></p><form method="dialog" class="row"><button class="main" data-i="no"></button><button id="rYes" value="yes" data-i="yes"></button></form></dialog>
+<dialog id="dBook"><h2 data-i="sLoad"></h2><label class="in"><span data-i="sName"></span><input id="sName" maxlength="20" autocomplete="off"></label><div class="row"><button id="sSave" class="main" data-i="sSave"></button><button id="sPng" data-i="sPng"></button><button id="sAsk" data-i="sAsk"></button></div><p id="sMsg" role="status"></p><ul id="saves"></ul><form method="dialog" class="row"><button data-i="close"></button></form></dialog>
+<dialog id="dAsk"><h2 data-i="gT"></h2><p data-i="gD"></p><label class="in"><span data-i="gName"></span><input id="gName" maxlength="30"></label><label class="in"><span data-i="gMood"></span><input id="gMood" maxlength="60"></label><div class="row"><button id="gGo" class="main" data-i="gGo"></button><button id="gEx" data-i="gEx"></button></div><p id="gOut" role="status"></p><canvas id="gRib"></canvas><form method="dialog" class="row"><button id="gPut" type="button" class="red" data-i="gPut" hidden></button><button data-i="close"></button></form></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+/* 불꽃 설계사 — 남색 밤, 종이 등, 크림색 시간 띠 */
+:root{--navy:#1a2150;--deep:#11163a;--desk:#242c66;--paper:#fbeed2;--ink:#351a2e;--lamp:#ff7a4d;--gold:#ffdc62;--line:#4a5599}
+*{box-sizing:border-box;margin:0}
+html{background:var(--deep)}
+body{font-family:Sun,"Malgun Gothic",sans-serif;font-weight:500;color:var(--paper);background:var(--deep);-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{min-height:42px;min-width:42px;padding:6px 13px;border:2px solid var(--line);border-radius:12px;background:#323c80;color:var(--paper);font-weight:700;font-size:16px;line-height:1.15;cursor:pointer;touch-action:manipulation}
+button:hover{background:#3d489a}
+button.main{background:var(--lamp);border-color:#ffb08f;color:#2a0f1c}
+button.main:hover{background:#ff8e66}
+button.red{background:var(--gold);border-color:#fff0b4;color:#35200a}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid #8fd0ff;outline-offset:2px}
+a{color:#9fd4ff}
+#app{height:100vh;height:100dvh;min-height:340px;display:flex;flex-direction:column;overflow:hidden;background:var(--navy)}
+#top{flex:0 0 50px;display:flex;align-items:center;gap:8px;padding:0 10px;background:var(--deep)}
+#top button{font-size:15px;background:transparent;border-color:transparent}
+#top button:hover{background:#2a3370}
+#ttl{flex:1;text-align:center;font:400 21px Gugi,Sun,sans-serif;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top nav{display:flex;gap:2px}
+body[data-mode=home] #bHome{visibility:hidden}
+#stage{position:relative;flex:1 1 0;min-height:0;min-width:0}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+#inset{position:absolute;left:10px;top:10px;width:clamp(78px,15vmin,128px);height:clamp(78px,15vmin,128px);pointer-events:none}
+#chip{position:absolute;left:50%;top:10px;transform:translateX(-50%);padding:5px 14px;border-radius:99px;background:rgba(17,22,58,.82);color:var(--paper);font-weight:700;font-size:16px;white-space:nowrap;pointer-events:none}
+#chip:empty{display:none}
+
+/* 첫 화면 */
+#home{position:absolute;inset:0;pointer-events:none}
+#home button,#home a{pointer-events:auto}
+#line button{position:absolute;transform:translate(-50%,0);background:none;border:0;border-radius:16px;padding:0;display:flex;align-items:flex-end;justify-content:center;color:var(--paper);font-size:var(--tag,15px);line-height:1.12;text-shadow:0 1px 4px #0b0f2c,0 0 8px #0b0f2c}
+#line button:hover span,#line .got span{color:var(--gold)}
+#line span{display:block;text-align:center}
+#hero{position:absolute;left:50%;transform:translate(-50%,-50%);width:min(92%,640px);text-align:center;text-shadow:0 2px 10px #0b0f2c}
+#hero h1{font:400 clamp(38px,8.4vmin,70px)/1.1 Gugi,Sun,sans-serif;color:var(--paper)}
+#sub{margin:8px auto 14px;font-size:clamp(16px,2.5vmin,20px);line-height:1.4;max-width:30em}
+#hGo{font-size:20px;min-height:52px;padding:8px 30px;border-radius:16px}
+#foot1{position:absolute;left:0;right:0;bottom:0;padding:7px 12px 9px;text-align:center;font-size:13.5px;line-height:1.4;background:rgba(11,15,44,.84);color:#dcd8ea}
+.origin a{font-weight:700}
+
+/* 작업대 */
+#desk{flex:0 0 auto;background:var(--desk);border-top:4px solid #c98a5b;padding:9px 12px 10px;display:grid;gap:7px 12px;grid-template-columns:minmax(0,1.12fr) minmax(0,1.7fr) minmax(0,.9fr);grid-template-rows:90px 146px;grid-template-areas:"goal rib acts" "say knobs acts"}
+#goal{grid-area:goal;font-size:18px;line-height:1.35;font-weight:700;color:var(--gold);align-self:center}
+#rib{grid-area:rib;width:100%;height:90px;touch-action:none;cursor:grab;border-radius:6px}
+#aux{width:100%;height:100%;display:none;touch-action:none;border-radius:10px}
+#knobs{grid-area:knobs;display:flex;flex-direction:column;gap:4px;justify-content:center;min-width:0}
+#say{grid-area:say;font-size:16.5px;line-height:1.4;overflow:auto;padding:6px 10px;border-radius:10px;background:rgba(17,22,58,.55)}
+#say.ok{background:#25604f}#say.no{background:#6a2f4a}
+#acts,#sacts{grid-area:acts;display:grid;gap:7px;align-content:center;grid-template-columns:1fr 1fr}
+#acts .main,#sacts .main{grid-column:1/-1;font-size:20px;min-height:58px}
+#acts .red{grid-column:1/-1;min-height:52px;font-size:19px}
+#bNight{grid-column:1/-1}
+.knob{display:flex;align-items:center;gap:8px;padding:0 6px;border-radius:12px;border:2px solid transparent;min-height:46px;max-height:58px}
+.knob.on{border-color:var(--gold);background:rgba(17,22,58,.5)}
+.knob b{flex:1 1 auto;font-weight:700;font-size:16px;min-width:0;line-height:1.1}
+.knob .v{flex:0 0 auto;min-width:96px;text-align:center;font-weight:700;font-size:18px;color:var(--gold);white-space:nowrap}
+.knob button{flex:0 0 46px;height:42px;padding:0;font-size:24px}
+.knob i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#knobs.opts{display:grid;gap:7px;align-content:center}
+#knobs.opts button{padding:3px;font-size:17px}
+#knobs.opts.num{grid-template-columns:repeat(4,1fr)}
+#knobs.opts.num button{min-height:46px}
+#knobs.opts.pic{grid-template-columns:repeat(6,1fr)}
+#knobs.opts.pic button{position:relative;aspect-ratio:1;min-height:0;overflow:hidden;border-width:3px}
+#knobs.opts.pic canvas{width:100%;height:100%;display:block;border-radius:8px}
+#knobs.opts.pic em{position:absolute;left:5px;top:2px;font:700 14px Sun;color:var(--paper);text-shadow:0 1px 3px #000}
+#knobs button.sel{border-color:var(--gold);background:#4a57b0}
+#knobs button.good{border-color:#7df0b4}
+/* 지도와 별 상자는 시간 띠 자리를 함께 쓴다 */
+#desk[data-aux] #rib{display:none}
+#desk[data-aux] #aux{display:block}
+#desk[data-aux=map]{grid-template-areas:"goal aux acts" "say aux acts";grid-template-columns:minmax(0,1.12fr) minmax(0,1.7fr) minmax(0,.9fr)}
+#desk[data-aux=map] #aux{grid-area:aux;cursor:grab;width:58%}
+#desk[data-aux=map] #knobs{grid-area:aux;justify-self:end;width:40%}
+#desk[data-aux=map] .knob{flex-wrap:wrap;justify-content:center;max-height:none;padding:8px 4px}
+#desk[data-aux=map] .knob b{flex:1 0 100%;text-align:center}
+#desk[data-aux=map] .knob .v{min-width:66px}
+#desk[data-aux=box]{grid-template-columns:minmax(0,1fr) 190px minmax(0,1.5fr) minmax(0,.7fr);grid-template-areas:"goal aux knobs acts" "say aux knobs acts"}
+#desk[data-aux=box] #aux{grid-area:aux}
+#desk[data-aux=box] #knobs.pic{grid-template-columns:repeat(3,minmax(0,98px));justify-content:center}
+/* 공연 */
+#sacts{display:none}
+body[data-mode=show] #acts{display:none}
+body[data-mode=show] #sacts{display:grid}
+body[data-mode=show] #desk{grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);grid-template-rows:132px 46px 40px;grid-template-areas:"rib acts" "knobs acts" "say acts"}
+body[data-mode=show] #goal{display:none}
+body[data-mode=show] #rib{height:132px}
+body[data-mode=show] #knobs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+body[data-mode=show] .knob{padding:0 1px;gap:2px}
+body[data-mode=show] .knob b{display:none}
+body[data-mode=show] .knob .v{flex:1 1 0;min-width:0;font-size:15px;line-height:1.05;white-space:normal}
+body[data-mode=show] .knob button{flex:0 0 42px}
+body[data-mode=show] #say{padding:4px 10px;font-size:15.5px;line-height:1.3;display:flex;align-items:center}
+
+@media (max-aspect-ratio:1/1),(max-width:800px) and (min-height:521px){
+  #desk,#desk[data-aux=map],#desk[data-aux=box]{grid-template-columns:minmax(0,1fr);gap:6px;padding:7px 10px 9px}
+  #desk{grid-template-rows:auto;grid-template-areas:"goal" "rib" "knobs" "say" "acts"}
+  #goal{font-size:16px;line-height:1.3;min-height:42px;display:flex;align-items:center}
+  #rib{height:84px}
+  #say{font-size:15.5px;line-height:1.36;height:76px}
+  #acts{grid-template-columns:repeat(6,1fr);align-content:stretch}
+  #acts button{grid-column:span 2;min-height:48px;padding:4px 6px}
+  #acts .main,#acts .red{grid-column:span 2;min-height:48px;font-size:17px}
+  .knob{min-height:44px}
+  #desk[data-aux=map]{grid-template-areas:"goal" "aux" "knobs" "say" "acts"}
+  #desk[data-aux=map] #aux{width:100%;height:172px}
+  #desk[data-aux=map] #knobs{width:100%;grid-area:knobs}
+  #top{padding:0 4px;gap:2px}#top button{padding:6px 9px}#ttl{font-size:18px;white-space:normal;line-height:1.05}
+  #desk[data-aux=map] .knob{flex-wrap:nowrap}
+  #desk[data-aux=map] .knob b{flex:1 1 auto;text-align:left}
+  #desk[data-aux=box]{grid-template-columns:118px minmax(0,1fr);grid-template-areas:"goal goal" "aux knobs" "say say" "acts acts"}
+  #desk[data-aux=box] #aux{height:auto;align-self:stretch}
+  #desk[data-aux=box] #knobs.pic{grid-template-columns:repeat(3,minmax(0,92px))}
+  body[data-mode=show] #desk{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"rib" "knobs" "say" "acts"}
+  body[data-mode=show] #rib{height:132px}
+  body[data-mode=show] #knobs{grid-template-columns:1fr 1fr}
+  body[data-mode=show] .knob .v{font-size:16px}
+  body[data-mode=show] .knob:last-child{grid-column:1/-1}
+  body[data-mode=show] #say{height:46px}
+  #sacts{grid-template-columns:repeat(4,1fr)}
+  #sacts button{padding:3px 4px;font-size:14.5px;min-height:46px}
+  #sacts .main{min-height:48px;font-size:18px}
+  #hGo{font-size:19px}
+}
+/* 낮은 가로 화면: 하늘 왼쪽, 작업대 오른쪽 */
+@media (min-aspect-ratio:1/1) and (max-height:520px){
+  #app{display:grid;grid-template-rows:42px minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)}
+  #top{grid-column:1/-1;height:42px;padding:0 6px}
+  #top button{min-height:40px;font-size:14px;padding:4px 10px}
+  #ttl{font-size:17px}
+  body[data-mode=home] #stage{grid-column:1/-1}
+  #desk,#desk[data-aux=map],#desk[data-aux=box]{border-top:0;border-left:4px solid #c98a5b;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:4px;padding:5px 8px;align-content:space-between;min-height:0;overflow:hidden}
+  #desk{grid-template-areas:"goal" "rib" "knobs" "say" "acts"}
+  #goal{font-size:14px;line-height:1.22;min-height:34px;display:flex;align-items:center}
+  #rib{height:60px}
+  #say{font-size:13.5px;line-height:1.3;height:62px;padding:4px 8px}
+  body[data-task=drum] #say,body[data-task=pond] #say{height:46px}
+  body[data-task=drum] #rib,body[data-task=pond] #rib{height:54px}
+  body[data-task=drum] #knobs,body[data-task=pond] #knobs{gap:0}
+  #acts{grid-template-columns:repeat(6,1fr)}
+  #acts button,#acts .main,#acts .red{grid-column:span 2;min-height:42px;font-size:15px;padding:2px 4px}
+  .knob{min-height:42px;border-width:1px}
+  .knob button{height:40px;min-height:40px}
+  #knobs{gap:2px}
+  #knobs.opts.num button{min-height:42px}
+  #desk[data-aux=map]{grid-template-columns:1.1fr .9fr;grid-template-areas:"goal goal" "aux knobs" "say say" "acts acts"}
+  #desk[data-aux=map] #aux{width:100%;height:128px}
+  #desk[data-aux=map] #knobs{width:100%;grid-area:knobs}
+  #desk[data-aux=map] .knob{gap:3px;padding:3px 2px}#desk[data-aux=map] .knob button{flex:0 0 42px}#desk[data-aux=map] .knob .v{min-width:50px;font-size:16px}
+  #desk[data-aux=box]{grid-template-columns:104px minmax(0,1fr);grid-template-areas:"goal goal" "aux knobs" "say say" "acts acts"}
+  #desk[data-aux=box] #aux{height:auto;align-self:stretch}
+  #desk[data-aux=box] #knobs.pic{grid-template-columns:repeat(3,minmax(0,74px));gap:4px}
+  body[data-mode=show] #desk{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"rib" "knobs" "say" "acts"}
+  body[data-mode=show] #rib{height:84px}
+  body[data-mode=show] #knobs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-mode=show] .knob:last-child{grid-column:1/-1}
+  body[data-mode=show] .knob .v{font-size:14px}
+  body[data-mode=show] #say{height:36px;font-size:13px}
+  #sacts{grid-template-columns:repeat(5,1fr);gap:4px}
+  #sacts button,#sacts .main{grid-column:auto;padding:2px 3px;font-size:13px;min-height:42px}
+  #hero h1{font-size:34px}
+  #sub{font-size:14.5px;margin:3px auto 7px}
+  #hGo{min-height:42px;font-size:17px;padding:4px 22px}
+  #foot1{font-size:12px;padding:3px 8px 4px}
+  #inset{width:74px;height:74px;left:6px;top:6px}
+  #chip{font-size:14px;padding:3px 10px;top:6px}
+}
+@media (max-width:800px) and (min-aspect-ratio:1/1) and (max-height:520px){.knob .v{min-width:66px;font-size:16px}.knob b{font-size:15px}#acts button{font-size:15px;padding:4px 6px}#acts .main,#acts .red{font-size:17px}}
+@media (max-width:380px){#acts button,#acts .main,#acts .red{font-size:15px}#top button{font-size:14px;padding:4px 8px}#ttl{font-size:16.5px}}
+@media (max-aspect-ratio:1/1) and (max-height:700px){#say{height:70px;font-size:14.5px;line-height:1.3}#rib{height:72px}#goal{font-size:15px;min-height:38px}#desk[data-aux=map] #aux{height:138px}body[data-mode=show] #rib{height:112px}#foot1{font-size:12.5px}#sub{margin:5px auto 9px}}
+
+.how{max-width:1000px;margin:0 auto;padding:34px 20px 8px;display:grid;gap:20px 36px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));line-height:1.6}
+.how h2,dialog h2{font:400 24px Gugi,Sun,sans-serif;color:var(--gold);margin-bottom:8px}
+ol{padding-left:1.3em}li{margin:3px 0}
+.play{color:#ffcfae;margin-top:8px}
+footer{max-width:1000px;margin:0 auto;padding:16px 20px 30px;line-height:1.7;font-size:15px;color:#cfd0e6}
+dialog{margin:auto;width:min(560px,94vw);max-height:90vh;max-height:90dvh;overflow:auto;border:3px solid #c98a5b;border-radius:18px;background:#20285e;color:var(--paper);padding:18px 20px;line-height:1.5}
+dialog::backdrop{background:rgba(8,11,32,.66)}
+dialog h3{margin:14px 0 4px;color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.in{display:flex;align-items:center;gap:10px;margin:10px 0}.in span{flex:0 0 auto;font-weight:700}
+input,select{min-height:42px;border:2px solid var(--line);border-radius:10px;background:#141a44;color:var(--paper);padding:4px 10px;min-width:0;flex:1}
+input[type=range]{padding:0;accent-color:var(--lamp)}
+#oMod{width:100%}
+#saves{list-style:none;padding:0}#saves li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}#saves b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#gRib{width:100%;height:110px;display:none}
+#gRib.show{display:block}
