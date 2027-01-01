@@ -186,3 +186,5 @@ input[type=range]{padding:0;accent-color:var(--lamp)}
 #saves{list-style:none;padding:0}#saves li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}#saves b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 #gRib{width:100%;height:110px;display:none}
 #gRib.show{display:block}
+/* 글과 그림이 준비되기 전에는 빈 단추를 보이지 않는다 */
+#home{transition:opacity .25s}body:not([data-ready]) #home{opacity:0}
